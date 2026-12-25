@@ -1,4 +1,4 @@
-package com.palash.classroutine;
+package com.teacher.routine;
 
 import android.app.AlarmManager;
 import android.app.Notification;
@@ -41,8 +41,8 @@ public class ClassAlarmScheduler {
     static final int PIN_BASE = 70000;
     static final String PREFS = "class_alarm_store";
     static final String KEY_LIST = "alarms";
-    static final String ACTION_FIRE = "com.palash.classroutine.CLASS_ALARM";
-    static final String ACTION_TEST = "com.palash.classroutine.CLASS_ALARM_TEST";
+    static final String ACTION_FIRE = "com.teacher.routine.CLASS_ALARM";
+    static final String ACTION_TEST = "com.teacher.routine.CLASS_ALARM_TEST";
     static final int REQ_NEXT = 4242;
     static final int REQ_TEST = 4243;
     static final int REQ_OPEN = 4244;

@@ -1,0 +1,97 @@
+# অন্যজনের জন্য কপি অ্যাপ "শিক্ষক রুটিন" (com.teacher.routine)।
+# এই workflow শুধু এই branch-এ push হলেই চলে। মূল অ্যাপের (main) Release বা
+# "latest" লিংকে কখনো হাত দেয় না: সবসময় একটাই আলাদা Release "guest-latest"-এ APK বদলে রাখে।
+# স্থায়ী ডাউনলোড লিংক:
+#   https://github.com/<owner>/<repo>/releases/download/guest-latest/TeacherRoutine.apk
+name: Build guest APK (copy app)
+
+on:
+  push:
+    branches: [claude/project-thread-xvs4r0]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-guest-apk
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # ভুল করে main থেকে চালালেও কিছু হবে না
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Safety check (no personal data, separate app id)
+        run: |
+          set -e
+          grep -q '"appId": "com.teacher.routine"' capacitor.config.json
+          if ls www/data/default-*.json 2>/dev/null; then echo "personal data file found"; exit 1; fi
+          if grep -rniI 'palash\|পলাশ\|ispahani' www; then echo "personal text found"; exit 1; fi
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: Add icons, splash, permissions, version and signing
+        run: node scripts/prepare-android.js ${{ github.run_number }}
+
+      - name: Copy web files into Android project
+        run: npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk TeacherRoutine.apk
+
+      - name: Check APK package name
+        run: |
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt | tail -1)
+          $AAPT dump badging TeacherRoutine.apk | head -1
+          $AAPT dump badging TeacherRoutine.apk | head -1 | grep -q "name='com.teacher.routine'"
+
+      - name: Upload APK (backup copy)
+        uses: actions/upload-artifact@v4
+        with:
+          name: TeacherRoutine-${{ github.run_number }}
+          path: TeacherRoutine.apk
+
+      - name: Publish guest Release (never marked latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: guest-latest
+          target_commitish: ${{ github.sha }}
+          name: শিক্ষক রুটিন (কপি অ্যাপ) 1.0.${{ github.run_number }}
+          body: |
+            অন্যজনের জন্য কপি অ্যাপ "শিক্ষক রুটিন", সংস্করণ 1.0.${{ github.run_number }}।
+            এতে মূল অ্যাপের কোনো রুটিন, প্রোফাইল, ছবি বা শিক্ষার্থীর তালিকা নেই। মূল অ্যাপের পাশাপাশি আলাদাভাবে ইনস্টল হয়।
+            ডাউনলোড: https://github.com/${{ github.repository }}/releases/download/guest-latest/TeacherRoutine.apk
+          files: TeacherRoutine.apk
+          overwrite_files: true
+          make_latest: false

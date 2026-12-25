@@ -1,4 +1,4 @@
-package com.palash.classroutine;
+package com.teacher.routine;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;

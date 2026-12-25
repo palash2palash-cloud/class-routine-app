@@ -1,12 +1,12 @@
-# ক্লাস রুটিন (Class Routine)
+# শিক্ষক রুটিন (কপি অ্যাপ)
 
-শিক্ষকদের জন্য বাংলা ও ইংরেজি, দুই ভাষার সাপ্তাহিক ক্লাস রুটিন অ্যাপ। পুরোপুরি অফলাইনে চলে, সব তথ্য ফোনেই থাকে।
+এই branch-এ মূল "ক্লাস রুটিন" অ্যাপের একটা আলাদা কপি আছে, অন্য শিক্ষকদের দেওয়ার জন্য। এতে মূল মালিকের রুটিন, প্রোফাইল, ছবি বা শিক্ষার্থীর তালিকা নেই; প্রথমবার খুললে অ্যাপ একদম ফাঁকা থাকে। package id `com.teacher.routine`, তাই মূল অ্যাপের (`com.palash.classroutine`) পাশাপাশি আলাদা অ্যাপ হিসেবে বসে, একটা আরেকটার উপর আপডেট হয় না। ব্যাকআপ ফাইল যায় Documents/TeacherRoutine ফোল্ডারে।
+
+এই branch কখনো main-এ merge করা যাবে না।
 
 ## APK ডাউনলোড
 
-সবসময় সর্বশেষ সংস্করণ এই লিংকে পাবেন:
-
-https://github.com/palash2palash-cloud/class-routine-app/releases/latest/download/ClassRoutine.apk
+https://github.com/palash2palash-cloud/class-routine-app/releases/download/guest-latest/TeacherRoutine.apk
 
 ## কী কী করা যায়
 

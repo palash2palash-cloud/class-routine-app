@@ -1,6 +1,6 @@
 {
-  "appId": "com.palash.classroutine",
-  "appName": "ক্লাস রুটিন",
+  "appId": "com.teacher.routine",
+  "appName": "শিক্ষক রুটিন",
   "webDir": "www",
   "android": {
     "adjustMarginsForEdgeToEdge": "auto"

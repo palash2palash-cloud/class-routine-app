@@ -9,7 +9,7 @@
   font-display: swap;
 }
 
-/* ইংরেজি লেখার ফন্ট: Montserrat (SIL OFL)। Regular = Palash-এর দেওয়া ফাইল (v9.000);
+/* ইংরেজি লেখার ফন্ট: Montserrat (SIL OFL)। Regular = দেওয়া ফাইল (v9.000);
    500/600/700 ওজন @fontsource/montserrat 5.3.0 থেকে। বাংলা অক্ষর Montserrat-এ নেই,
    তাই বাংলা লেখা আপনাআপনি Kalpurush-এ আসে। */
 @font-face {
@@ -160,7 +160,7 @@ svg { fill: currentColor; }
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
 }
 .topbar-text { flex: 1; min-width: 0; }
-/* হোমপেজে অ্যাপের লোগো (Palash-এর দেওয়া নকশা) */
+/* হোমপেজে অ্যাপের লোগো (দেওয়া নকশা) */
 .top-logo {
   width: 46px; height: 46px; flex: none; padding: 4px; border-radius: 14px;
   background: #FFFFFF; box-shadow: var(--shadow);
@@ -1360,7 +1360,7 @@ body.glance-mode .topbar p { display: none; }
 [data-theme="dark"] .glance-grid .g-cell.is-live { box-shadow: 0 0 0 2px #0B1220, 0 0 0 4px var(--c); }
 @media (prefers-reduced-motion: reduce) { .glance-grid .g-cell.is-live { animation: none; } }
 
-/* ---------- রুটিনের ডিজাইন: রঙিন টাইল (Palash বেছেছেন, ডিজাইন ২) ---------- */
+/* ---------- রুটিনের ডিজাইন: রঙিন টাইল (ডিজাইন ২) ---------- */
 .g-off-ic { display: none; width: 15px; height: 15px; fill: currentColor; vertical-align: -3px; margin-right: 5px; }
 .glance .g-cell::before { display: none; }
 .glance-grid td.g-off span { display: inline-flex; align-items: center; letter-spacing: .02em; }
@@ -1520,7 +1520,7 @@ body.kb-open .nt-fab { display: none; }
 .nt-box-new svg { opacity: 1; fill: var(--k); }
 .nt-add { border-bottom: 0; }
 
-/* ================= স্বচ্ছ কাচের নকশা (Palash, ২০২৬-১১-১৯) =================
+/* ================= স্বচ্ছ কাচের নকশা (২০২৬-১১-১৯) =================
    পেছনে হালকা রঙিন গ্রেডিয়েন্ট, কার্ডগুলো আধা-স্বচ্ছ কাচ।
    নিচের মেনু ভাসমান কাচের পাত, বাছাই করা আইকন গোল বলে উঠে খাঁজে বসে। */
 :root {
@@ -1608,7 +1608,7 @@ body::before {
 @keyframes tapPop { 0% { transform: scale(.7); } 60% { transform: scale(1.18); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .nav-ball.pop svg, .tap-pop { animation: none; } }
 
-/* ================= লিকুইড গ্লাস নকশা (Palash, ২০২৬-১১-২৫) =================
+/* ================= লিকুইড গ্লাস নকশা (২০২৬-১১-২৫) =================
    সাদা-কালো (monochrome) তরল কাচ। লাইট মোডে আইকন কালো স্বচ্ছ কাচ,
    ডার্ক মোডে আইকন সাদা স্বচ্ছ কাচ। ক্লাসের নিজের রং শুধু ছোট দাগে আর চলমান ক্লাসে। */
 :root {

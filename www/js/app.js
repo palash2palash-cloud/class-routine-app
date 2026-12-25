@@ -183,7 +183,7 @@
   const DAYEND_STYLES = ['classic', 'black', 'wood', 'crystal', 'rose', 'night', 'emerald', 'minimal'];
 
   /* দিনশেষের বড় বালুঘড়ি: শেষ ক্লাস থেকে রাত ১২টা পর্যন্ত বালি ঝরে।
-     মাপ ও গড়ন Palash-এর দেওয়া ছবির মতো (ঢাকনা ২২২ চওড়া, পুরো উচ্চতা ৩৩৩)।
+     মাপ ও গড়ন দেওয়া ছবির মতো (ঢাকনা ২২২ চওড়া, পুরো উচ্চতা ৩৩৩)।
      রং আসে CSS-এর .bh-<নাম> থেকে। হোমপেজে এটি লক: চাপলে কিছু হয় না। */
   const BH_GLASS = 'M186 136V168C186 214 250 246 257 270C250 294 186 326 186 372V404H350V372C350 326 286 294 279 270C286 246 350 214 350 168V136Z';
   function bigHourglassHtml(style, uid) {
@@ -411,7 +411,7 @@
     navBall.update();
   }
 
-  /* নিচের মেনু (Palash-এর রেফারেন্স ভিডিওর ২য় নকশা): কাচের লম্বা পাতে আইকনগুলো।
+  /* নিচের মেনু (মূল রেফারেন্স ভিডিওর ২য় নকশা): কাচের লম্বা পাতে আইকনগুলো।
      বাছাই করা ট্যাব চওড়া হয়ে আইকনের পাশে নাম দেখায়, তার পেছনে কাচের পিল।
      অন্য ট্যাবে চাপলে পিল গড়িয়ে সেখানে যায় আর নামের মাপে লম্বা/ছোট হয়; পুরোনো নাম মিলিয়ে যায়। */
   const navBall = (function () {
@@ -1404,29 +1404,6 @@
       return x.sample && gradeNum(x.sample.grade) === g && sectionCode(x.sample.section) === sc;
     })[0];
     return hit ? hit.key : null;
-  }
-
-  /* শুধু আপনার ফোনে: www/data/default-students.json থেকে চার শাখার শিক্ষার্থী একবার বসে যায়।
-     যে শাখায় আগে থেকেই শিক্ষার্থী আছে, সেখানে কিছু বদলানো হয় না। */
-  const OWNER_STU_FLAG = 'classRoutine.ownerStudents';
-  async function importOwnerStudents() {
-    try {
-      if (localStorage.getItem(OWNER_STU_FLAG)) return;
-      const r = await fetch('data/default-students.json', { cache: 'no-cache' });
-      if (!r.ok) return;
-      const d = await r.json();
-      let n = 0;
-      (d.groups || []).forEach(function (g) {
-        const key = findGroup('', g.grade, g.section) || S.sectionKey({ grade: g.grade, section: g.section });
-        if (S.studentsOf(key).length) return;
-        const res = S.upsertStudents(key, g.students || []);
-        if (res) n += res.added;
-      });
-      localStorage.setItem(OWNER_STU_FLAG, '1');
-      if (n) toast(t('att.ownerImported', { n: I.num(n) }));
-    } catch (e) {
-      console.warn('owner students', e);
-    }
   }
 
   // এক্সেল/CSV ফাইল বেছে নেওয়া
@@ -3712,8 +3689,8 @@
       '<button type="button" class="btn btn-primary" data-act="ok">' + esc(t('common.save')) + '</button></div>');
     const el = entry.el;
     const phByLang = {
-      bn: { name: 'যেমন: মোঃ পলাশ মিয়া', designation: 'যেমন: প্রভাষক', subject: 'যেমন: অর্থনীতি', institution: 'প্রতিষ্ঠানের পূর্ণ নাম', city: 'যেমন: ঢাকা' },
-      en: { name: 'e.g. MD. PALASH MIA', designation: 'e.g. Lecturer', subject: 'e.g. Economics', institution: 'Full name of the institution', city: 'e.g. Dhaka' }
+      bn: { name: 'যেমন: মোঃ রফিকুল ইসলাম', designation: 'যেমন: প্রভাষক', subject: 'যেমন: অর্থনীতি', institution: 'প্রতিষ্ঠানের পূর্ণ নাম', city: 'যেমন: ঢাকা' },
+      en: { name: 'e.g. MD. RAFIQUL ISLAM', designation: 'e.g. Lecturer', subject: 'e.g. Economics', institution: 'Full name of the institution', city: 'e.g. Dhaka' }
     };
     function readFields() {
       $$('#pfFields input', el).forEach(function (inp) { draft[tab][inp.getAttribute('data-k')] = inp.value.trim(); });
@@ -3762,123 +3739,6 @@
     };
   }
 
-  /* প্রথমবার অ্যাপ খুললে আপনার রুটিন (www/data/default-routine.json) নিজে থেকে বসে যায়।
-     একবার বসানোর পর আর কখনো আসবে না, তাই সব ক্লাস মুছে ফেললেও আবার ফিরে আসবে না। */
-  const SEED_FLAG = 'classRoutine.defaultSeeded';
-  async function seedDefaultRoutine() {
-    try {
-      if (localStorage.getItem(SEED_FLAG)) return;
-      if (S.data.classes.length) { localStorage.setItem(SEED_FLAG, '1'); return; }
-      const r = await fetch('data/default-routine.json', { cache: 'no-cache' });
-      if (!r.ok) return;
-      const parsed = S.sanitize(await r.json());
-      if (!parsed || !parsed.classes.length) return;
-      const settings = Object.assign({}, S.settings, { holidays: parsed.settings.holidays });
-      S.replaceAll({ version: 1, classes: parsed.classes, settings: settings });
-      localStorage.setItem(SEED_FLAG, '1');
-      state.justSeeded = true;
-    } catch (e) {
-      console.warn('default routine not loaded', e);
-    }
-  }
-
-  /* আপনার প্রোফাইল (ছবি ও বাংলা/ইংরেজি তথ্য) অ্যাপের ভেতরেই আছে: www/data/default-profile.json।
-     নতুন করে ইনস্টল করলে প্রথমবার জিজ্ঞেস করে: আপনি নিজে হলে সব তথ্য বসে যায়,
-     অন্য কেউ হলে ফাঁকা অ্যাপ থেকে নিজের মতো সাজিয়ে নিতে পারেন। */
-  const OWNER_FLAG = 'classRoutine.ownerChoice';
-  async function ownerProfile() {
-    try {
-      const r = await fetch('data/default-profile.json', { cache: 'no-cache' });
-      return r.ok ? await r.json() : null;
-    } catch (e) { return null; }
-  }
-  function profileEmpty(p) {
-    return !p.photo && ['bn', 'en'].every(function (lg) { return !Object.keys(p[lg] || {}).some(function (k) { return p[lg][k]; }); });
-  }
-  // নিজের তথ্য: যে ঘর ফাঁকা, শুধু সেগুলো ভরে দেওয়া (আপনি নিজে কিছু বদলে থাকলে সেটাই থাকে)
-  function applyOwnerProfile(own) {
-    const cur = S.settings.profile;
-    const next = { photo: cur.photo || own.photo || '', bn: Object.assign({}, cur.bn), en: Object.assign({}, cur.en) };
-    ['bn', 'en'].forEach(function (lg) {
-      Object.keys(own[lg] || {}).forEach(function (k) { if (!next[lg][k]) next[lg][k] = own[lg][k]; });
-    });
-    S.data.settings.profile = next;
-    S.save();
-  }
-  /* আপনার ফোনে নতুন রুটিন (default-routine.json এর routine নাম বদলালে) একবার বসে যায়।
-     শুধু ক্লাসগুলো বদলায়; শিক্ষার্থী, হাজিরা, প্রস্তুতির নোট, সেটিংস যেমন ছিল তেমনই থাকে। */
-  const ROUTINE_FLAG = 'classRoutine.ownerRoutine';
-  async function applyOwnerRoutineUpdate() {
-    try {
-      const r = await fetch('data/default-routine.json', { cache: 'no-cache' });
-      if (!r.ok) return;
-      const raw = await r.json();
-      const ver = raw.routine || '';
-      if (!ver || localStorage.getItem(ROUTINE_FLAG) === ver) return;
-      const parsed = S.sanitize(raw);
-      if (!parsed || !parsed.classes.length) return;
-      // আগের সংস্করণে বসানো রুটিন ছাড়া নিজের হাতে যোগ করা ক্লাস থাকলে সেগুলো রেখে দেওয়া
-      const mine = S.data.classes.filter(function (c) { return !/^ec(26[a-z])?-/.test(c.id); });
-      S.data.classes = parsed.classes.concat(mine);
-      S.save();
-      localStorage.setItem(ROUTINE_FLAG, ver);
-      N.reschedule();
-      render();
-      toast(t('owner.routineUpdated', { v: ver }));
-    } catch (e) {
-      console.warn('routine update failed', e);
-    }
-  }
-
-  async function askOwner() {
-    // আগেই "আমি নিজে" বেছে থাকলে (আগের সংস্করণে) শিক্ষার্থীর তালিকাও একবার বসে যায়
-    if (localStorage.getItem(OWNER_FLAG) === 'owner') { await applyOwnerRoutineUpdate(); importOwnerStudents(); return; }
-    if (localStorage.getItem(OWNER_FLAG)) return;
-    const own = await ownerProfile();
-    if (!own) return;
-    const name = (I.getLang() === 'bn' ? own.bn.name : own.en.name) || own.bn.name;
-    const entry = openOverlay('sheet',
-      '<div class="sheet-handle"></div>' +
-      '<div class="owner-pic"><img src="' + own.photo + '" alt=""/></div>' +
-      '<h2 class="sheet-title owner-title">' + esc(t('owner.title')) + '</h2>' +
-      '<p class="sheet-sub">' + esc(t('owner.text', { name: name })) + '</p>' +
-      '<button type="button" class="btn btn-primary btn-block" data-owner="me">' + ICON.check + esc(t('owner.me', { name: name })) + '</button>' +
-      '<button type="button" class="btn btn-tonal btn-block owner-other" data-owner="other">' + esc(t('owner.other')) + '</button>' +
-      (N.isNative() ? '<button type="button" class="btn btn-text btn-block owner-other" data-owner="restore">' + esc(t('owner.restore')) + '</button>' : '') +
-      '<p class="field-help owner-help">' + esc(state.justSeeded ? t('owner.otherHelpFresh') : t('owner.otherHelp')) + '</p>');
-    entry.el.addEventListener('click', function (e) {
-      const b = e.target.closest('[data-owner]');
-      if (!b) return;
-      if (b.getAttribute('data-owner') === 'restore') {
-        // অ্যাপ মুছে আবার বসালে: Documents/ClassRoutine/auto-backup.json বেছে নিলেই সব ফিরে আসে
-        localStorage.setItem(OWNER_FLAG, 'restored');
-        closeOverlay(entry, true);
-        $('#restoreInput').value = '';
-        $('#restoreInput').click();
-        return;
-      }
-      if (b.getAttribute('data-owner') === 'me') {
-        applyOwnerProfile(own);
-        localStorage.setItem(OWNER_FLAG, 'owner');
-        applyOwnerRoutineUpdate();
-        importOwnerStudents();
-        toast(t('owner.meDone'));
-      } else {
-        localStorage.setItem(OWNER_FLAG, 'other');
-        // সদ্য বসানো নমুনা রুটিন সরিয়ে ফাঁকা অ্যাপ (আগে থেকে থাকা নিজের তথ্য মোছা হয় না)
-        if (state.justSeeded) {
-          S.data.classes = [];
-          S.data.settings.periods = [];
-          S.save();
-          N.reschedule();
-        }
-        toast(t('owner.otherDone'));
-      }
-      closeOverlay(entry, true);
-      render();
-    });
-  }
-
   // কিছু বদলালেই কয়েক সেকেন্ড পরে চুপচাপ ব্যাকআপ ফাইল হালনাগাদ
   let autoBackupT = null;
   window.onStoreSaved = function () {
@@ -3890,7 +3750,6 @@
   async function boot() {
     const res = S.load();
     state.loadError = !res.ok;
-    if (res.ok) await seedDefaultRoutine();
     try {
       await I.init(S.settings.lang);
     } catch (e) {
@@ -3906,7 +3765,6 @@
     $('#app').hidden = false;
     boot.classList.add('hide');
     setTimeout(function () { boot.remove(); }, 400);
-    setTimeout(askOwner, 700);
     // প্রতি মিনিটের শুরুতে হালনাগাদ, যাতে ক্লাস শুরু/শেষের সাথে সাথেই হাইলাইট বদলায়
     const tickMinute = function () {
       updateLive();

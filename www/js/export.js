@@ -32,14 +32,14 @@
   }
 
   /* ফাইল সেভ করা।
-     ফোনে: Documents/ClassRoutine ফোল্ডারে রাখে, না পারলে অ্যাপের cache-এ রেখে শেয়ার মেনু খোলে।
+     ফোনে: Documents/TeacherRoutine ফোল্ডারে রাখে, না পারলে অ্যাপের cache-এ রেখে শেয়ার মেনু খোলে।
      ব্রাউজারে: সাধারণ download। */
   async function saveFile(name, mime, payload, isText) {
     const native = window.Notify.isNative();
     const P = plugins();
     if (native && P.Filesystem) {
       const data = isText ? payload : bytesToBase64(payload);
-      const opts = { path: 'ClassRoutine/' + name, data: data, recursive: true };
+      const opts = { path: 'TeacherRoutine/' + name, data: data, recursive: true };
       if (isText) opts.encoding = 'utf8';
       let uri = null;
       let where = 'documents';
@@ -87,7 +87,7 @@
     return saveFile('routine-backup-' + stamp() + '.json', 'application/json', text, true);
   }
 
-  /* নিজে থেকে ব্যাকআপ: প্রতিবার কিছু বদলালে Documents/ClassRoutine/auto-backup.json এ চুপচাপ লেখা হয়।
+  /* নিজে থেকে ব্যাকআপ: প্রতিবার কিছু বদলালে Documents/TeacherRoutine/auto-backup.json এ চুপচাপ লেখা হয়।
      অ্যাপ মুছে আবার ইনস্টল করলে এই ফাইল থেকে সব ফিরিয়ে আনা যায়।
      আগের ইনস্টলের ফাইলে লেখার অনুমতি না থাকলে নতুন নামে লেখা হয়। */
   async function autoBackup() {
@@ -98,7 +98,7 @@
     let name = null;
     try { name = localStorage.getItem(KEYN); } catch (e) { /* ignore */ }
     const tryWrite = async function (n) {
-      await P.Filesystem.writeFile({ directory: 'DOCUMENTS', path: 'ClassRoutine/' + n, data: text, encoding: 'utf8', recursive: true });
+      await P.Filesystem.writeFile({ directory: 'DOCUMENTS', path: 'TeacherRoutine/' + n, data: text, encoding: 'utf8', recursive: true });
       try { localStorage.setItem(KEYN, n); } catch (e) { /* ignore */ }
       return n;
     };

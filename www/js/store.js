@@ -121,7 +121,7 @@
 
   const PROFILE_FIELDS = ['name', 'designation', 'subject', 'institution', 'city'];
   // আগের সংস্করণে আগে থেকে বসানো লেখা, এগুলো আর রাখা হবে না
-  const OLD_DEFAULTS = ['MD. PALASH MIA', 'Economics', 'Ispahani Cantonment Public School & College'];
+  const OLD_DEFAULTS = [];
 
   function emptyLangProfile() {
     return { name: '', designation: '', subject: '', institution: '', city: '' };

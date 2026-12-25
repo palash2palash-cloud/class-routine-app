@@ -278,7 +278,7 @@
   "export": {
     "title": "Weekly Class Routine",
     "working": "Preparing the file…",
-    "savedDocs": "Saved to the Documents/ClassRoutine folder",
+    "savedDocs": "Saved to the Documents/TeacherRoutine folder",
     "savedCache": "File ready, choose where to keep it",
     "downloaded": "File downloaded",
     "share": "Share",
@@ -309,7 +309,7 @@
     "sub": "This shows at the top of the Today screen.",
     "edit": "Edit profile",
     "name": "Name",
-    "namePh": "e.g. MD. PALASH MIA",
+    "namePh": "e.g. MD. RAFIQUL ISLAM",
     "designation": "Designation",
     "designationPh": "e.g. Lecturer",
     "subject": "Subject",
@@ -503,18 +503,6 @@
     "help": "When you switch language, subject, class, section, room and notes are shown in that language. If a word is not translated, add it here, one per line, e.g. Banking = ব্যাংকিং",
     "ph": "Economics = অর্থনীতি"
   },
-  "owner": {
-    "title": "Welcome!",
-    "text": "This app comes with the class routine and profile of {name}. Who are you?",
-    "me": "I'm {name}, keep my details",
-    "other": "I'm another teacher, I'll set up my own",
-    "otherHelpFresh": "If you choose another teacher, the routine and profile start empty. Add your own photo, details and classes later.",
-    "otherHelp": "If you choose another teacher, what is here now stays as it is. Change it from Settings.",
-    "meDone": "Your photo and details are in place",
-    "otherDone": "OK, set it up your way",
-    "restore": "Restore everything from an earlier backup file",
-    "routineUpdated": "New routine ({v}) has been set"
-  },
   "scene": {
     "title": "Holiday scene",
     "help": "Pick the animated scene shown on the home page for each holiday. \"Shuffle\" changes the scene every 30 seconds. Tap Save below when done.",
@@ -587,7 +575,6 @@
     "btnSub": "{p} of {n} present",
     "marksHead": "Mark",
     "register": "Save register",
-    "ownerImported": "Your list of {n} students has been added",
     "importAll": "Import all sections from Excel",
     "importAllHelp": "One section per sheet (e.g. CLASS 12 H-1), columns: ID NO, ROLL NO, NAME",
     "importShort": "From Excel",

@@ -66,7 +66,7 @@ copyDir(path.join(root, 'resources', 'android', 'res'), res);
   })(javaRoot);
   if (!found) fail('MainActivity.java not found');
   const text = read(found);
-  if (text.indexOf('package com.palash.classroutine;') === -1) fail('unexpected package in ' + found);
+  if (text.indexOf('package com.teacher.routine;') === -1) fail('unexpected package in ' + found);
   // MainActivity আর ক্লাস-রিমাইন্ডারের নিজস্ব Java ফাইলগুলো একই ফোল্ডারে
   const srcDir = path.join(root, 'resources', 'android', 'java');
   fs.readdirSync(srcDir).filter(function (f) { return f.endsWith('.java'); }).forEach(function (f) {
